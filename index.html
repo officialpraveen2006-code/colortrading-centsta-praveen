@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>CineVerse Hub — Daily HD Movies & Web Series</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'glow': 'glow 2.5s ease-in-out infinite alternate',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 15px rgba(239, 68, 68, 0.35), 0 0 30px rgba(245, 158, 11, 0.15)' },
+                            '100%': { boxShadow: '0 0 25px rgba(239, 68, 68, 0.6), 0 0 45px rgba(245, 158, 11, 0.3)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-950 text-white font-sans antialiased selection:bg-red-500/30 selection:text-red-200 overflow-hidden">
+
+    <!-- Ambient Background Cinema Glows -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden">
+        <div class="absolute -top-24 -left-24 w-72 h-72 bg-red-600/20 rounded-full blur-3xl animate-pulse-slow"></div>
+        <div class="absolute top-1/2 -right-24 w-80 h-80 bg-amber-500/15 rounded-full blur-3xl animate-pulse-slow" style="animation-delay: 1s;"></div>
+        <div class="absolute -bottom-24 left-1/3 w-72 h-72 bg-rose-700/15 rounded-full blur-3xl"></div>
+        <!-- Subtle film grain/grid overlay -->
+        <div class="absolute inset-0 bg-[radial-gradient(rgba(255,255,255,0.03)_1px,transparent_1px)] [background-size:20px_20px]"></div>
+    </div>
+
+    <!-- Main Single-Screen Container (h-dvh ensures clean fit on mobile without scrolling) -->
+    <main class="relative z-10 h-dvh w-full max-w-md mx-auto px-5 py-6 flex flex-col items-center justify-between">
+        
+        <!-- Top Status Badge -->
+        <div class="w-full flex justify-center pt-1">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-900/80 border border-slate-800/90 backdrop-blur-md shadow-lg">
+                <span class="relative flex h-2 w-2">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-500 opacity-75"></span>
+                    <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                </span>
+                <span class="text-[11px] font-semibold tracking-wider uppercase text-slate-300">Official Telegram Hub</span>
+            </div>
+        </div>
+
+        <!-- Center Content Card -->
+        <div class="w-full flex flex-col items-center text-center space-y-5 my-auto">
+            
+            <!-- Custom SVG Brand Logo -->
+            <div class="relative group">
+                <div class="absolute -inset-1 bg-gradient-to-tr from-red-600 to-amber-500 rounded-3xl blur-md opacity-40 group-hover:opacity-70 transition duration-500"></div>
+                <div class="relative w-20 h-20 rounded-2xl bg-slate-900 border border-slate-700/80 flex items-center justify-center shadow-2xl">
+                    <svg class="w-12 h-12" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="CineVerse Hub Logo">
+                        <defs>
+                            <linearGradient id="cineGrad" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#EF4444"/>
+                                <stop offset="1" stop-color="#F59E0B"/>
+                            </linearGradient>
+                        </defs>
+                        <!-- Outer Cinema Reel Ring -->
+                        <circle cx="32" cy="32" r="26" stroke="url(#cineGrad)" stroke-width="3.5" stroke-dasharray="11 5"/>
+                        <!-- Inner Film Aperture -->
+                        <circle cx="32" cy="32" r="19" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+                        <!-- Stylized Play Button -->
+                        <path d="M27.5 22.5L43 32L27.5 41.5V22.5Z" fill="url(#cineGrad)"/>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Brand Name & Headline -->
+            <div class="space-y-2">
+                <h1 class="text-3xl sm:text-4xl font-extrabold tracking-tight bg-gradient-to-r from-white via-slate-100 to-slate-400 bg-clip-text text-transparent">
+                    CineVerse <span class="bg-gradient-to-r from-red-500 to-amber-400 bg-clip-text text-transparent">Hub</span>
+                </h1>
+                <p class="text-sm sm:text-base text-slate-300 font-medium leading-relaxed px-2">
+                    Daily Latest <span class="text-amber-400 font-semibold">Movies & Web Series</span> Updates in Crystal Clear HD.
+                </p>
+            </div>
+
+            <!-- Feature Strip -->
+            <div class="w-full grid grid-cols-3 gap-2 pt-1">
+                <div class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 backdrop-blur-sm">
+                    <svg class="w-4 h-4 text-amber-400 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                    </svg>
+                    <span class="text-[11px] font-semibold text-slate-200 leading-tight">Fast Uploads</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 backdrop-blur-sm">
+                    <svg class="w-4 h-4 text-red-500 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"/>
+                    </svg>
+                    <span class="text-[11px] font-semibold text-slate-200 leading-tight">HD Quality</span>
+                </div>
+                <div class="flex flex-col items-center justify-center p-2.5 rounded-xl bg-slate-900/70 border border-slate-800/80 backdrop-blur-sm">
+                    <svg class="w-4 h-4 text-amber-400 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                    </svg>
+                    <span class="text-[11px] font-semibold text-slate-200 leading-tight">All Languages</span>
+                </div>
+            </div>
+
+            <!-- Prominent Telegram CTA Button -->
+            <div class="w-full pt-3">
+                <a 
+                    id="telegram-btn"
+                    href="https://t.me/+_N71E0eXrlBlYjVl" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    class="w-full flex items-center justify-center gap-3 py-4 px-6 rounded-2xl bg-gradient-to-r from-red-600 via-rose-600 to-amber-500 hover:from-red-500 hover:to-amber-400 active:scale-[0.98] text-white font-bold text-base shadow-xl transition-all duration-200 animate-glow"
+                >
+                    <!-- Telegram Paper Plane Icon -->
+                    <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .37z"/>
+                    </svg>
+                    <span>Join Telegram Channel</span>
+                </a>
+            </div>
+
+            <!-- Auto Redirect Timer Card -->
+            <div id="redirect-box" class="w-full rounded-xl bg-slate-900/60 border border-slate-800/80 px-4 py-3 backdrop-blur-sm space-y-2 transition-all duration-300">
+                <div class="flex items-center justify-between text-xs">
+                    <span id="status-text" class="text-slate-300 font-medium">
+                        Auto-redirecting in <span id="countdown-num" class="text-amber-400 font-bold text-sm tabular-nums">3</span>s...
+                    </span>
+                    <button 
+                        id="cancel-btn" 
+                        type="button"
+                        class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 active:scale-95 text-[11px] font-semibold text-slate-300 hover:text-white border border-slate-700 transition cursor-pointer"
+                    >
+                        Cancel
+                    </button>
+                </div>
+                <!-- Progress Bar -->
+                <div class="w-full h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                    <div id="progress-bar" class="h-full bg-gradient-to-r from-red-500 to-amber-400 rounded-full transition-all duration-1000 ease-linear" style="width: 100%;"></div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Subtle Footer -->
+        <footer class="w-full text-center pb-1">
+            <p class="text-[11px] text-slate-500 font-medium">
+                © 2026 CineVerse Hub • Safe & Verified Invite Link
+            </p>
+        </footer>
+
+    </main>
+
+    <!-- Countdown & Redirect Script -->
+    <script>
+        (function () {
+            const TELEGRAM_URL = "https://t.me/+_N71E0eXrlBlYjVl";
+            let timeLeft = 3;
+            let isCancelled = false;
+
+            const countdownEl = document.getElementById("countdown-num");
+            const statusTextEl = document.getElementById("status-text");
+            const cancelBtn = document.getElementById("cancel-btn");
+            const progressBar = document.getElementById("progress-bar");
+
+            // Smoothly shrink the progress bar right after load
+            requestAnimationFrame(() => {
+                progressBar.style.transition = "width 3s linear";
+                progressBar.style.width = "0%";
+            });
+
+            const timerInterval = setInterval(() => {
+                if (isCancelled) {
+                    clearInterval(timerInterval);
+                    return;
+                }
+
+                timeLeft -= 1;
+
+                if (timeLeft > 0) {
+                    countdownEl.textContent = timeLeft;
+                } else {
+                    clearInterval(timerInterval);
+                    countdownEl.textContent = "0";
+                    statusTextEl.innerHTML = '<span class="text-amber-400 font-semibold">Redirecting to Telegram...</span>';
+                    cancelBtn.classList.add("hidden");
+                    // Redirect user directly to Telegram invite link
+                    window.location.href = TELEGRAM_URL;
+                }
+            }, 1000);
+
+            // Allow user to cancel automatic redirect and stay on the page
+            cancelBtn.addEventListener("click", () => {
+                isCancelled = true;
+                clearInterval(timerInterval);
+                statusTextEl.innerHTML = '<span class="text-slate-400">Auto-redirect cancelled. Tap the button above anytime.</span>';
+                cancelBtn.classList.add("hidden");
+                progressBar.style.transition = "width 0.3s ease";
+                progressBar.style.width = "0%";
+            });
+        })();
+    </script>
+</body>
+</html>
